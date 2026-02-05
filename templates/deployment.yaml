@@ -38,7 +38,8 @@ spec:
           securityContext:
             {{- toYaml . | nindent 12 }}
           {{- end }}
-          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default (printf \"f5-ru-v%s\" .Chart.AppVersion) }}"
+          {{- $tag := .Values.image.tag | default (printf "f5-ru-v%s" .Chart.AppVersion) }}
+          image: "{{ .Values.image.repository }}:{{ $tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
             - name: http
