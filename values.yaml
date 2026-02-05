@@ -124,10 +124,10 @@ httpRoute:
 resources:
   limits:
     nvidia.com/gpu: 1
-    memory: 4Gi
+    memory: 8Gi
   requests:
     nvidia.com/gpu: 1
-    memory: 4Gi
+    memory: 8Gi
 
 # This is to setup the liveness and readiness probes more information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
 livenessProbe:
@@ -154,6 +154,19 @@ autoscaling:
   maxReplicas: 3
   targetCPUUtilizationPercentage: 80
   # targetMemoryUtilizationPercentage: 80
+
+# Persistent volume for HuggingFace model cache
+persistence:
+  enabled: false
+  storageClass: ""
+  accessMode: ReadWriteOnce
+  size: 10Gi
+  mountPath: /root/.cache/huggingface
+
+# Shared memory volume (important for ML workloads)
+shmVolume:
+  enabled: true
+  sizeLimit: "2Gi"
 
 # Additional volumes on the output Deployment definition.
 volumes: []
